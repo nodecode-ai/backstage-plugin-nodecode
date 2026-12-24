@@ -5,6 +5,7 @@ import {
 
 import { rootRouteRef } from './routes';
 
+/** The plugin for the old frontend system. */
 export const nodecodePlugin = createPlugin({
   id: 'nodecode',
   routes: {
@@ -12,6 +13,7 @@ export const nodecodePlugin = createPlugin({
   },
 });
 
+/** The Nodecode page for the old frontend system. */
 export const NodecodePage = nodecodePlugin.provide(
   createRoutableExtension({
     name: 'NodecodePage',

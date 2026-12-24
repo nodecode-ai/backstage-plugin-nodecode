@@ -1,21 +1,47 @@
 {
   "name": "@foresightlabs/backstage-plugin-nodecode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Backstage frontend plugin for Nodecode Cyber v1: ask an OpenAI-compatible LLM from a page in the developer portal",
   "license": "MIT",
+  "author": "Foresight Labs",
+  "homepage": "https://github.com/nodecode-ai/backstage-plugin-nodecode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodecode-ai/backstage-plugin-nodecode.git"
+  },
+  "bugs": "https://github.com/nodecode-ai/backstage-plugin-nodecode/issues",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./alpha": "./src/alpha.tsx",
     "./package.json": "./package.json"
   },
-  "backstage": {
-    "role": "frontend-plugin"
+  "typesVersions": {
+    "*": {
+      "alpha": [
+        "src/alpha.tsx"
+      ],
+      "package.json": [
+        "package.json"
+      ]
+    }
   },
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.esm.js",
+    "types": "dist/index.d.ts"
+  },
+  "backstage": {
+    "role": "frontend-plugin",
+    "pluginId": "nodecode",
+    "pluginPackages": [
+      "@foresightlabs/backstage-plugin-nodecode"
+    ]
+  },
+  "sideEffects": false,
   "files": [
-    "src",
-    "LICENSE",
-    "README.md"
+    "dist"
   ],
   "keywords": [
     "backstage",
@@ -25,18 +51,44 @@
     "llm"
   ],
   "scripts": {
-    "tsc": "tsc --noEmit"
+    "tsc": "tsc",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test --watchAll=false",
+    "build": "backstage-cli package build",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
   },
-  "peerDependencies": {
+  "dependencies": {
     "@backstage/core-components": "^0.18.0",
     "@backstage/core-plugin-api": "^1.13.0",
-    "react": "^18.0.0 || ^19.0.0"
+    "@backstage/frontend-plugin-api": "^1.1.0",
+    "@material-ui/core": "^4.12.2",
+    "react-use": "^17.2.4"
+  },
+  "peerDependencies": {
+    "react": "^17.0.0 || ^18.0.0",
+    "react-dom": "^17.0.0 || ^18.0.0",
+    "react-router-dom": "^6.30.2"
   },
   "devDependencies": {
-    "@backstage/core-components": "^0.18.16",
-    "@backstage/core-plugin-api": "^1.13.0",
-    "@types/react": "^18.3.0",
-    "react": "^18.3.0",
+    "@backstage/cli": "^0.37.0",
+    "@backstage/cli-defaults": "^0.1.9",
+    "@backstage/frontend-test-utils": "^1.0.1",
+    "@backstage/test-utils": "^1.7.0",
+    "@jest/environment-jsdom-abstract": "^30.5.0",
+    "@testing-library/dom": "^9.0.0",
+    "@testing-library/jest-dom": "^6.0.0",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/user-event": "^14.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "jest": "^30.5.0",
+    "jsdom": "^27.1.0",
+    "prettier": "^2.3.2",
+    "react": "^18.0.2",
+    "react-dom": "^18.0.2",
+    "react-router-dom": "^6.30.2",
     "typescript": "~5.8.0"
   }
 }
