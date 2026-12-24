@@ -56,7 +56,8 @@
     "test": "backstage-cli package test --watchAll=false",
     "build": "backstage-cli package build",
     "prepack": "backstage-cli package prepack",
-    "postpack": "backstage-cli package postpack"
+    "postpack": "backstage-cli package postpack",
+    "prettier": "prettier --check 'src/**/*.{ts,tsx}' README.md"
   },
   "dependencies": {
     "@backstage/core-components": "^0.18.0",
@@ -76,6 +77,7 @@
     "@backstage/frontend-test-utils": "^1.0.1",
     "@backstage/test-utils": "^1.7.0",
     "@jest/environment-jsdom-abstract": "^30.5.0",
+    "@spotify/prettier-config": "^12.0.0",
     "@testing-library/dom": "^9.0.0",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^14.0.0",
@@ -90,5 +92,6 @@
     "react-dom": "^18.0.2",
     "react-router-dom": "^6.30.2",
     "typescript": "~5.8.0"
-  }
+  },
+  "prettier": "@spotify/prettier-config"
 }
